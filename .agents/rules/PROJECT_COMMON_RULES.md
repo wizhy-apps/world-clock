@@ -7,7 +7,7 @@
 -->
 # PROJECT_COMMON_RULES.md — Master Rules for All Apps
 
-> **Rules Version:** `v1.3` (Updated: 2026-12-20)  
+> **Rules Version:** `v1.4` (Updated: 2026-12-20)  
 > **Single Source of Truth:** Edit **ONLY** `c:\My Files\Websites\1. AG\4. Apps\PROJECT_COMMON_RULES.md` (and on-demand guides in `4. Apps\shared_guides\`). Run `powershell -ExecutionPolicy Bypass -File .\sync_common_rules.ps1` from `4. Apps\` to sync `.agents/rules/` + `docs/shared/` across all apps.
 
 ---
@@ -84,7 +84,9 @@
 ---
 
 ## 8. Mandatory End-Only Safety & Execution Summary
-Send **only once at the end** of a completed task or phase gate. Measure **True Elapsed Time** from the user's request timestamp to final completion.
+Send **only once at the end** of every completed task, message, or phase gate, always using the exact heading **`### 🛡️ Safety & Execution Summary`**. Measure **True Elapsed Time** from the user's request timestamp to final completion.
+
+### 🛡️ Safety & Execution Summary
 
 | Metric | Status / Details |
 | :--- | :--- |
@@ -94,4 +96,5 @@ Send **only once at the end** of a completed task or phase gate. Measure **True 
 | **🌿 Git & GitHub** | Commit hash & push status |
 | **🗺️ Project Map & Docs** | **Full absolute paths** of updated `PROJECT_LANDSCAPE.md`, `CHANGELOG.md`, `PROJECT_COMMON_RULES.md`, or `shared_guides/*.md` |
 | **📊 Dashboard** | Status update note for `c:\My Files\Websites\1. AG\4. Apps\0.1. App_Build_Tracker_Dashboard\index.html` |
+| **💬 Session Turn** | `Turn N` *(Tip: use `/compact` if turn count reaches 10+)* |
 | **⏱️ True Elapsed Time** | `~Xm Ys (Started: HH:MM:SS → Completed: HH:MM:SS)` |
