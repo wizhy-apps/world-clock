@@ -8,7 +8,7 @@
 | Field | Value |
 | :--- | :--- |
 | **App Name** | World Clock App |
-| **Application ID / Namespace** | `com.aistudio.worldclock.mzvqkx` (source namespace currently `com.example`) |
+| **Application ID / Namespace** | `in.wizhy.worldclock` |
 | **GitHub Repository** | `https://github.com/wizhy-apps/world-clock` |
 | **Active Branch** | `main` (also has `backup-v1-release`) |
 | **Version / SDKs** | `1.0.0` • `minSdk = 24`, `compileSdk = 36`, `targetSdk = 36` |
@@ -17,7 +17,7 @@
 ---
 
 ## 2. App-Specific Rules & Branding
-- **Package Note:** `applicationId` is currently `com.aistudio.worldclock.mzvqkx` — confirm final `in.wizhy.*` / `com.wizhy.*` ID before Play Store release.
+- **Package Note:** Renamed from `com.aistudio.worldclock.mzvqkx` / `com.example` → `in.wizhy.worldclock` (2026-12-20).
 - **Timezone Accuracy:** Use `java.time` zone rules cleanly for DST, smart time comparison, meeting planner, and converter features.
 - **Launcher Icon / Logo:** Follows the global WebP 12-asset rule in `PROJECT_COMMON_RULES.md`.
 - **Backups:** Note existing repo has `backup_*` phase folders from earlier work; do not commit new backup folders going forward.
@@ -25,7 +25,7 @@
 ---
 
 ## 3. Repository & Package Map
-Source root: `app/src/main/java/com/example/`
+Source root: `app/src/main/java/in/wizhy/worldclock/`
 
 | Package | Responsibility |
 | :--- | :--- |

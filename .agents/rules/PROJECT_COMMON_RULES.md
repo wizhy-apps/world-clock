@@ -7,7 +7,7 @@
 -->
 # PROJECT_COMMON_RULES.md — Master Rules for All Apps
 
-> **Rules Version:** `v1.1` (Updated: 2026-12-20)  
+> **Rules Version:** `v1.2` (Updated: 2026-12-20)  
 > **Single Source of Truth:** Edit **ONLY** `c:\My Files\Websites\1. AG\4. Apps\PROJECT_COMMON_RULES.md`. After any change here, run `.\sync_common_rules.ps1` from `4. Apps\` so every app folder receives the updated copy in `.agents/rules/PROJECT_COMMON_RULES.md`.
 
 ---
@@ -20,9 +20,9 @@
 | 2 | `2. CC_Bill_Tracking_App` | `com.cctracker.billtracker` (Nearly Complete) | `https://github.com/wizhy-apps/cc-bill-tracker` | `main` |
 | 3 | `3. Expense_Tracker_App` | Android App (In Progress) | `https://github.com/wizhy-apps/Expense-Tracker-App` | `main` |
 | 4 | `4. Calendar_App` | Android App (In Progress) | `https://github.com/wizhy-apps/Calendar-App` | `main` |
-| 5 | `5. Calculator_App/Wizhy-Calculator` | Android App (In Progress) | `https://github.com/wizhy-apps/Wizhy-Calculator` | `main` |
-| 6 | `6. To_Do_List_App` | Android App (Cloned) | `https://github.com/wizhy-apps/CalmTask-To-Do-App` | `main` |
-| 7 | `7. World Clock App` | Android App (Cloned) | `https://github.com/wizhy-apps/world-clock` | `main` |
+| 5 | `5. Calculator_App/Wizhy-Calculator` | `in.wizhy.calculator` (In Progress) | `https://github.com/wizhy-apps/Wizhy-Calculator` | `main` |
+| 6 | `6. To_Do_List_App` | `in.wizhy.calmtask` (Cloned) | `https://github.com/wizhy-apps/CalmTask-To-Do-App` | `main` |
+| 7 | `7. World Clock App` | `in.wizhy.worldclock` (Cloned) | `https://github.com/wizhy-apps/world-clock` | `main` |
 | 8 | `8. Sleep_Tracker_App` | Scratch / Not Built Yet | — | — |
 | 9 | `9. Calories_Tracker_App` | Scratch / Not Built Yet | — | — |
 | 10 | `10. Mental_Health_Tracker_App` | Scratch / Not Built Yet | — | — |
@@ -53,7 +53,7 @@
 
 ## 3. Git, GitHub Sync & Backups
 1. **Backup Before Editing:** Before modifying or overwriting existing source/UI files, take a local backup snapshot under `Archive/<phase_or_date>_backup/` (or verify a clean Git state).
-2. **Never Push Backups or Temp Files:** Ensure `.gitignore` excludes `Archive/`, `backup_*/`, `*.bak`, `build/`, `.gradle/`, `.kotlin/`, and temporary test media.
+2. **Keep GitHub Clean — Never Push Unwanted Files:** Before committing or pushing, always verify `git status` and `.gitignore`. **Never** stage or push `Archive/`, `backup_*/`, `*.bak`, `*.zip`, `.idea/`, `build/`, `.gradle/`, `.kotlin/`, temporary test media, or any other unwanted local files so GitHub repositories stay clean.
 3. **Sync After Every Task/Phase:** Commit verified changes with a clear message and push to the app's GitHub remote after every completed task or phase.
 
 ---

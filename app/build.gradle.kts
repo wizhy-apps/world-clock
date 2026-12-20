@@ -9,11 +9,11 @@ plugins {
 }
 
 android {
-  namespace = "com.example"
+  namespace = "in.wizhy.worldclock"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.worldclock.mzvqkx"
+    applicationId = "in.wizhy.worldclock"
     minSdk = 24
     targetSdk = 36
     versionCode = 1
