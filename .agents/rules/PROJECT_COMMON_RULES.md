@@ -7,7 +7,7 @@
 -->
 # PROJECT_COMMON_RULES.md — Master Rules for All Apps
 
-> **Rules Version:** `v1.0` (Updated: 2026-12-20)  
+> **Rules Version:** `v1.1` (Updated: 2026-12-20)  
 > **Single Source of Truth:** Edit **ONLY** `c:\My Files\Websites\1. AG\4. Apps\PROJECT_COMMON_RULES.md`. After any change here, run `.\sync_common_rules.ps1` from `4. Apps\` so every app folder receives the updated copy in `.agents/rules/PROJECT_COMMON_RULES.md`.
 
 ---
@@ -114,10 +114,10 @@ Send the summary table **only once at the end** of a completed task or phase gat
 
 | Metric | Status / Details |
 | :--- | :--- |
-| **💻 Local Changes** | List of modified/created files |
+| **💻 Local Changes** | List of modified/created files (with full absolute paths) |
 | **🔍 Build & Test Verification** | Exact Gradle / test command results |
-| **📦 APK & Wireless Install** | Debug APK path, version, & ADB install status (`10.216.171.78:<port>`) |
+| **📦 APK & Wireless Install** | **Exact full absolute APK file path** (e.g., `c:\My Files\Websites\1. AG\4. Apps\<App>\app\build\outputs\apk\debug\app-debug.apk`) for manual copy, version (`versionName` / `versionCode`), & ADB install status (`10.216.171.78:<port>`) |
 | **🌿 Git & GitHub** | Commit hash & push status |
-| **🗺️ Project Map & Docs** | `PROJECT_LANDSCAPE.md` / `CHANGELOG.md` / `PROJECT_COMMON_RULES.md` (if changed) |
-| **📊 Dashboard** | Status update note for `0.1. App_Build_Tracker_Dashboard/index.html` |
+| **🗺️ Project Map & Docs** | **Full absolute paths** of updated `PROJECT_LANDSCAPE.md`, `CHANGELOG.md`, and `PROJECT_COMMON_RULES.md` (if changed) so files can be opened directly without searching |
+| **📊 Dashboard** | Status update note for `c:\My Files\Websites\1. AG\4. Apps\0.1. App_Build_Tracker_Dashboard\index.html` |
 | **⏱️ True Elapsed Time** | `~Xm Ys (Started: HH:MM:SS → Completed: HH:MM:SS)` |
