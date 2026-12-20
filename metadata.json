@@ -1,0 +1,6 @@
+{
+  "name": "World Clock",
+  "description": "Offline-first Android world clock utility displaying accurate local times, dates, and DST transitions across global cities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

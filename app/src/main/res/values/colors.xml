@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="petrol_teal_primary">#FF184A5A</color>
+    <color name="petrol_teal_deep">#FF103744</color>
+    <color name="apricot_amber">#FFF4A64A</color>
+    <color name="soft_peach_cream">#FFFDECDD</color>
+    <color name="porcelain_background">#FFF5F7F8</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

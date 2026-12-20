@@ -1,0 +1,293 @@
+<resources>
+    <string name="app_name">World Clock</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_clocks">Clocks</string>
+    <string name="nav_planner">Planner</string>
+    <string name="nav_converter">Converter</string>
+    <string name="nav_settings">Settings</string>
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_open_settings">Open settings</string>
+    <string name="cd_edit_cities">Edit cities</string>
+    <string name="cd_done_editing">Done editing</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_done">Done</string>
+
+    <!-- Home Screen -->
+    <string name="local_time_label">Your Local Time</string>
+    <string name="saved_cities_header">Saved Cities</string>
+    <string name="filter_all_cities">All (%1$d)</string>
+    <string name="filter_favorite_cities">Favourites (%1$d)</string>
+    <string name="favorites_empty_title">No favourite cities yet</string>
+    <string name="favorites_empty_subtitle">Tap the star icon on any city card to pin it to your favourites.</string>
+    <string name="action_show_all_cities">Show All Cities</string>
+    <string name="cd_mark_favorite">Mark %1$s as favourite</string>
+    <string name="cd_remove_favorite">Remove %1$s from favourites</string>
+    <string name="action_add_city">Add City</string>
+    <string name="action_add_first_city">Add Your First City</string>
+    <string name="empty_state_title">No cities added yet</string>
+    <string name="empty_state_subtitle">Add cities from around the world to keep track of their local time.</string>
+    <string name="error_invalid_timezone">Unable to display this time zone</string>
+
+    <!-- Day / Night & Relative Labels -->
+    <string name="label_day">Day</string>
+    <string name="label_night">Night</string>
+    <string name="cd_daytime_indicator">Daytime in %1$s</string>
+    <string name="cd_nighttime_indicator">Nighttime in %1$s</string>
+    <string name="label_same_time">Same time</string>
+    <string name="label_today">Today</string>
+    <string name="label_tomorrow">Tomorrow</string>
+    <string name="label_yesterday">Yesterday</string>
+    <string name="label_comparing_with">vs. %1$s</string>
+    <string name="business_status_open">Working hours</string>
+    <string name="business_status_before">Before hours</string>
+    <string name="business_status_after">After hours</string>
+    <string name="business_status_weekend">Weekend</string>
+    <string name="cd_edit_business_hours">Customize business hours for %1$s</string>
+
+    <!-- Edit / Reorder / Delete -->
+    <string name="cd_move_city_up">Move %1$s up</string>
+    <string name="cd_move_city_down">Move %1$s down</string>
+    <string name="cd_remove_city">Remove %1$s</string>
+    <string name="dialog_remove_city_title">Remove %1$s?</string>
+    <string name="dialog_remove_city_message">Remove %1$s from your clocks?</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_remove">Remove</string>
+
+    <!-- Add City Screen -->
+    <string name="add_city_title">Add City</string>
+    <string name="search_city_placeholder">Search city, country, or time zone</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="label_already_added">Added</string>
+    <string name="section_recently_searched">Recently Searched</string>
+    <string name="section_popular_cities">Popular Cities</string>
+    <string name="section_all_cities">All Cities</string>
+    <string name="section_search_results">Search Results</string>
+    <string name="action_clear">Clear</string>
+    <string name="search_empty_title">No matching cities</string>
+    <string name="search_empty_subtitle">Try searching by city, country, abbreviation (e.g. EST, IST), UTC offset, or add a custom city.</string>
+    <string name="region_all">All</string>
+    <string name="action_custom_city">Custom City</string>
+    <string name="action_add_custom_city_named">Add \"%1$s\" as Custom City</string>
+    <string name="custom_city_dialog_title">Add Custom City</string>
+    <string name="custom_city_name_label">City name</string>
+    <string name="custom_city_name_placeholder">e.g. Pune, Austin, Kyoto</string>
+    <string name="custom_city_country_label">Country</string>
+    <string name="custom_city_country_placeholder">e.g. India, United States</string>
+    <string name="custom_city_timezone_label">Time zone</string>
+    <string name="custom_city_timezone_search_placeholder">Search time zone or region</string>
+    <string name="custom_city_selected_zone_label">Selected time zone</string>
+    <string name="action_save_city">Add Clock</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="settings_section_time">Time</string>
+    <string name="settings_clock_style_title">Clock style</string>
+    <string name="clock_style_digital">Digital</string>
+    <string name="clock_style_digital_desc">Large tabular numerals</string>
+    <string name="clock_style_analog">Analog</string>
+    <string name="clock_style_analog_desc">Classic horological dial with hands</string>
+    <string name="cd_switch_to_analog">Switch to analog clock</string>
+    <string name="cd_switch_to_digital">Switch to digital clock</string>
+    <string name="cd_analog_clock_time">Analog clock showing %1$s</string>
+    <string name="settings_time_format_title">Time format</string>
+    <string name="time_format_device">Device default</string>
+    <string name="time_format_12h">12-hour</string>
+    <string name="time_format_24h">24-hour</string>
+    <string name="time_format_12h_example">08:45 PM</string>
+    <string name="time_format_24h_example">20:45</string>
+    <string name="time_format_device_desc">Follows your Android system setting</string>
+    <string name="settings_show_seconds">Show seconds</string>
+    <string name="settings_show_seconds_desc">Display seconds on digital clocks and second hand on analog dials</string>
+    <string name="settings_sort_favorites_first">Pin favourites to top</string>
+    <string name="settings_sort_favorites_first_desc">Keep favourite cities grouped above other saved clocks</string>
+
+    <string name="settings_section_smart_time">Smart Time Info</string>
+    <string name="settings_reference_city_title">Reference time zone</string>
+    <string name="settings_reference_device_local">Device local time</string>
+    <string name="settings_reference_device_desc">Compare time differences and dates against this device</string>
+    <string name="settings_business_hours_title">Default business hours</string>
+    <string name="dialog_reference_city_title">Reference Time Zone</string>
+    <string name="dialog_business_hours_default_title">Default Business Hours</string>
+    <string name="dialog_business_hours_city_title">%1$s Business Hours</string>
+    <string name="business_hours_start_label">Start time</string>
+    <string name="business_hours_end_label">End time</string>
+    <string name="business_hours_working_days_label">Working days</string>
+    <string name="business_hours_preset_mon_fri">Mon–Fri</string>
+    <string name="business_hours_preset_sun_thu">Sun–Thu</string>
+    <string name="business_hours_overnight_hint">Overnight shift (ends next day)</string>
+    <string name="action_save">Save</string>
+    <string name="action_use_default">Use default</string>
+    <string name="cd_decrease_time">Decrease time by 30 minutes</string>
+    <string name="cd_increase_time">Increase time by 30 minutes</string>
+
+    <!-- World Meeting Planner -->
+    <string name="meeting_planner_title">Meeting Planner</string>
+    <string name="meeting_planner_subtitle">Find overlapping working hours across cities</string>
+    <string name="cd_open_meeting_planner">Open World Meeting Planner</string>
+    <string name="planner_section_cities">Select Cities</string>
+    <string name="planner_cities_count">%1$d / %2$d cities</string>
+    <string name="planner_add_city">Add City</string>
+    <string name="planner_min_cities_hint">Select at least 2 cities to calculate overlapping meeting times.</string>
+    <string name="planner_section_date">Select Date</string>
+    <string name="planner_action_today">Today</string>
+    <string name="cd_previous_day">Previous day</string>
+    <string name="cd_next_day">Next day</string>
+    <string name="cd_pick_date">Pick meeting date</string>
+    <string name="cd_remove_participant">Remove %1$s from meeting</string>
+    <string name="planner_section_duration">Meeting Duration</string>
+    <string name="planner_duration_custom">Custom</string>
+    <string name="planner_custom_duration_title">Custom Duration</string>
+    <string name="planner_custom_duration_minutes">%1$d minutes</string>
+    <string name="planner_section_working_hours">Working Hours</string>
+    <string name="planner_use_city_overrides">Use saved per-city business hours</string>
+    <string name="planner_section_slots">Available Meeting Slots</string>
+    <string name="planner_slots_found">%1$d overlapping</string>
+    <string name="planner_badge_best_match">Best match</string>
+    <string name="planner_badge_overlap">All available</string>
+    <string name="planner_badge_partial">Partial overlap</string>
+    <string name="planner_status_working">Working hours</string>
+    <string name="planner_status_extended">Outside hours</string>
+    <string name="planner_status_inconvenient">Inconvenient</string>
+    <string name="planner_status_weekend">Weekend</string>
+    <string name="planner_crosses_midnight">Crosses midnight</string>
+    <string name="planner_no_overlap_title">No convenient overlapping working hours found.</string>
+    <string name="planner_no_overlap_subtitle">Try adjusting the date, duration, or working-hour window, or inspect the closest alternatives below.</string>
+    <string name="planner_show_alternatives">Show closest alternatives</string>
+    <string name="planner_hide_alternatives">Hide alternatives</string>
+    <string name="planner_section_summary">Meeting Summary</string>
+    <string name="planner_action_copy">Copy Schedule</string>
+    <string name="planner_action_share">Share</string>
+    <string name="planner_schedule_copied">Meeting schedule copied</string>
+    <string name="planner_share_chooser_title">Share meeting schedule</string>
+    <string name="planner_pick_city_title">Add City to Meeting</string>
+    <string name="planner_city_selected">Selected</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Time Zone Converter -->
+    <string name="converter_title">Time Converter</string>
+    <string name="converter_short_label">Convert</string>
+    <string name="planner_short_label">Planner</string>
+    <string name="converter_subtitle">Convert date and time across cities</string>
+    <string name="cd_open_converter">Open Time Zone Converter</string>
+    <string name="converter_section_source">Source City &amp; Time</string>
+    <string name="converter_section_destinations">Converted Times</string>
+    <string name="converter_add_destination">Add City</string>
+    <string name="converter_pick_source_title">Select Source City</string>
+    <string name="converter_pick_destination_title">Add Destination City</string>
+    <string name="converter_quick_now">Now</string>
+    <string name="converter_quick_plus_hour">+1 hour</string>
+    <string name="converter_quick_plus_day">+1 day</string>
+    <string name="converter_quick_reset">Reset</string>
+    <string name="converter_enter_time_title">Set Source Time</string>
+    <string name="converter_hour_label">Hour</string>
+    <string name="converter_minute_label">Minute</string>
+    <string name="converter_time_input_error">Enter a valid time</string>
+    <string name="converter_am">AM</string>
+    <string name="converter_pm">PM</string>
+    <string name="converter_dst_gap_title">Nonexistent local time (DST spring-forward)</string>
+    <string name="converter_dst_gap_message">In %1$s, clocks spring forward from %2$s (%3$s) to %4$s (%5$s) on this date, so this local time never occurs.</string>
+    <string name="converter_dst_gap_action">Use %1$s</string>
+    <string name="converter_dst_overlap_title">Ambiguous local time (DST fall-back)</string>
+    <string name="converter_dst_overlap_message">In %1$s, clocks fall back on this date and this local time occurs twice. Choose the intended offset:</string>
+    <string name="converter_dst_first_occurrence">1st (Daylight)</string>
+    <string name="converter_dst_second_occurrence">2nd (Standard)</string>
+    <string name="converter_dst_earlier_occurrence">1st occurrence</string>
+    <string name="converter_dst_later_occurrence">2nd occurrence</string>
+    <string name="converter_action_copy">Copy Results</string>
+    <string name="converter_action_share">Share</string>
+    <string name="converter_copied_message">Conversion copied</string>
+    <string name="converter_share_chooser_title">Share time conversion</string>
+    <string name="converter_no_destinations">Add one or more destination cities to compare converted local times.</string>
+    <string name="cd_swap_with_source">Make %1$s the source city</string>
+    <string name="cd_remove_destination">Remove %1$s from destinations</string>
+    <string name="cd_edit_source_time">Edit source time</string>
+    <string name="cd_change_source_city">Change source city</string>
+
+    <!-- Copy & Share City Time -->
+    <string name="cd_city_more_options">More options for %1$s</string>
+    <string name="action_copy_time">Copy time</string>
+    <string name="action_share_time">Share time</string>
+    <string name="action_mark_favorite">Mark favourite</string>
+    <string name="action_remove_favorite">Remove favourite</string>
+    <string name="action_business_hours">Business hours</string>
+    <string name="action_remove_city">Remove city</string>
+    <string name="toast_time_copied">Time copied</string>
+    <string name="share_city_time_title">Share city time</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_single_label">World Clock (Single City)</string>
+    <string name="widget_single_description">Shows live local time, date, and day/night status for a selected city.</string>
+    <string name="widget_multi_label">World Clock (Multi-City)</string>
+    <string name="widget_multi_description">Shows local times across 2 to 4 selected world cities.</string>
+    <string name="widget_config_title">Configure Widget</string>
+    <string name="widget_config_single_subtitle">Choose 1 city and display preferences for this home screen widget.</string>
+    <string name="widget_config_multi_subtitle">Choose up to 4 cities and display preferences for this home screen widget.</string>
+    <string name="widget_config_section_cities">Cities</string>
+    <string name="widget_config_section_style">Clock Style</string>
+    <string name="widget_config_section_format">Time Format</string>
+    <string name="widget_config_section_theme">Appearance</string>
+    <string name="widget_option_follow_app">Follow app</string>
+    <string name="widget_config_empty_saved">No saved cities yet. Pick from popular cities below or open World Clock to add your own.</string>
+    <string name="widget_config_open_app">Open World Clock</string>
+    <string name="widget_config_save">Add Widget</string>
+    <string name="widget_empty_title">Tap to add cities</string>
+    <string name="widget_empty_subtitle">Open World Clock</string>
+    <string name="cd_refresh_widget">Refresh widget times</string>
+
+    <string name="settings_section_about">About</string>
+    <string name="settings_version_label">Version %1$s</string>
+    <string name="settings_about_title">About this app</string>
+    <string name="settings_about_body">World Clock uses Android\'s built-in IANA time-zone database to calculate accurate local times, dates, and automatic Daylight Saving Time transitions completely offline with zero permissions required.</string>
+
+    <!-- UX Enhancements: Nicknames, Compact Density, Swipe Undo, Drag, 4-Phase Solar, Daylight Map, Widget Pinning -->
+    <string name="label_dawn">Dawn</string>
+    <string name="label_dusk">Dusk</string>
+    <string name="cd_dawn_indicator">Dawn in %1$s</string>
+    <string name="cd_dusk_indicator">Dusk in %1$s</string>
+    <string name="cd_daylight_progress">24-hour daylight progress for %1$s</string>
+
+    <string name="action_add_label">Add label</string>
+    <string name="action_edit_label">Edit label</string>
+    <string name="dialog_nickname_title">Label for %1$s</string>
+    <string name="dialog_nickname_placeholder">e.g. London HQ, Family, Client</string>
+    <string name="dialog_nickname_helper">Short personal tag shown on the clock card</string>
+    <string name="action_clear_label">Clear</string>
+    <string name="nickname_preset_hq">HQ</string>
+    <string name="nickname_preset_home">Home</string>
+    <string name="nickname_preset_family">Family</string>
+    <string name="nickname_preset_client">Client</string>
+    <string name="nickname_preset_team">Team</string>
+
+    <string name="cd_switch_to_compact">Switch to compact list view</string>
+    <string name="cd_switch_to_comfortable">Switch to comfortable card view</string>
+    <string name="settings_compact_mode">Compact city list</string>
+    <string name="settings_compact_mode_desc">Show more cities at once with condensed single-row clock cards</string>
+
+    <string name="snackbar_city_removed">Removed %1$s</string>
+    <string name="action_undo">Undo</string>
+    <string name="cd_drag_to_reorder">Drag to reorder %1$s</string>
+    <string name="cd_swipe_to_remove">Swipe left to remove %1$s</string>
+
+    <string name="daylight_map_title">World Daylight Map</string>
+    <string name="daylight_map_live_badge">Live Sun</string>
+    <string name="daylight_map_cities_pinned">%1$d pinned</string>
+    <string name="cd_toggle_daylight_map">Toggle world daylight map</string>
+    <string name="cd_world_daylight_map">Offline world daylight map showing current sunlight and night regions</string>
+
+    <string name="settings_section_widgets">Home Screen Widgets</string>
+    <string name="settings_widgets_intro">Pin live world clocks directly to your Android home screen.</string>
+    <string name="widget_pin_single_title">Single-City Clock</string>
+    <string name="widget_pin_single_desc">Compact live time, date, and solar phase for one city.</string>
+    <string name="widget_pin_multi_title">Multi-City Board</string>
+    <string name="widget_pin_multi_desc">Track up to 4 cities side by side at a glance.</string>
+    <string name="action_add_to_home_screen">Add to Home</string>
+    <string name="snackbar_widget_pin_requested">Follow your launcher prompt to place the widget.</string>
+    <string name="snackbar_widget_pin_unsupported">Long-press your home screen and choose Widgets → World Clock to add this widget.</string>
+</resources>

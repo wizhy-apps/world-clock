@@ -1,0 +1,429 @@
+package com.example
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import com.example.data.CityRepository
+import com.example.data.ClockStylePreference
+import com.example.data.ThemePreference
+import com.example.data.TimeFormatPreference
+import com.example.data.UserPreferences
+import com.example.ui.WorldClockApp
+import com.example.ui.WorldClockViewModel
+import java.time.Instant
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
+class WorldClockRobolectricTest {
+
+  @get:Rule
+  val composeTestRule = createComposeRule()
+
+  @Test
+  fun fullUserJourney_addSearchDuplicatePreventDeleteAndSettings() {
+    val cityRepository = CityRepository()
+    val prefsRepository = InMemoryPreferencesRepository()
+    val fixedInstant = Instant.parse("2026-11-26T20:45:00Z")
+    val viewModel = WorldClockViewModel(
+      cityRepository = cityRepository,
+      preferencesRepository = prefsRepository,
+      initialInstant = fixedInstant,
+    )
+
+    composeTestRule.setContent {
+      WorldClockApp(viewModel = viewModel)
+    }
+    composeTestRule.waitForIdle()
+
+    // 1. Fresh launch shows empty state and local time card
+    composeTestRule.onNodeWithTag("local_time_card").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("empty_clock_state").assertIsDisplayed()
+
+    // 2. Tap "+ Add Your First City", search "Tokyo", select Tokyo
+    composeTestRule.onNodeWithTag("add_first_city_button")
+      .performScrollTo()
+      .performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("city_search_input").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("city_search_input").performTextInput("Tokyo")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("search_result_tokyo").assertIsDisplayed().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("clock_card_tokyo").fetchSemanticsNodes().isNotEmpty()
+    }
+
+    // 3. Home screen now displays Tokyo card
+    composeTestRule.onNodeWithTag("clock_card_tokyo").assertIsDisplayed()
+
+    // 4. Open Add City again and verify Tokyo is marked already added / disabled
+    composeTestRule.onNodeWithTag("add_city_fab").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("city_search_input").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("city_search_input").performTextInput("Tokyo")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithText("Added").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("search_result_tokyo").assertIsNotEnabled()
+
+    // Navigate back to Home
+    composeTestRule.onNodeWithTag("add_city_back_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("settings_button").fetchSemanticsNodes().isNotEmpty()
+    }
+
+    // 5. Open Settings, switch to Dark theme and 24-hour format
+    composeTestRule.onNodeWithTag("settings_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("theme_option_dark").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("theme_option_dark").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("time_format_option_24h"))
+    composeTestRule.onNodeWithTag("time_format_option_24h").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+    assertEquals(ThemePreference.DARK, viewModel.uiState.value.theme)
+    assertEquals(TimeFormatPreference.HOUR_24, viewModel.uiState.value.timeFormat)
+
+    // Return Home
+    composeTestRule.onNodeWithTag("settings_back_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("edit_mode_button").fetchSemanticsNodes().isNotEmpty()
+    }
+
+    // 6. Enter Edit mode, wait for edit controls animation to settle, then delete Tokyo
+    composeTestRule.onNodeWithTag("edit_mode_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("delete_city_tokyo").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("delete_city_tokyo").performScrollTo().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("confirm_remove_city_button").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithText("Remove Tokyo from your clocks?").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("confirm_remove_city_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("empty_clock_state").fetchSemanticsNodes().isNotEmpty()
+    }
+
+    // 7. Back to empty state
+    composeTestRule.onNodeWithTag("empty_clock_state").performScrollTo().assertIsDisplayed()
+  }
+
+  @Test
+  fun reorderCities_inEditModePersistsNewOrder() {
+    val cityRepository = CityRepository()
+    val prefsRepository = InMemoryPreferencesRepository(
+      com.example.data.UserPreferences(savedCityIds = listOf("new_york", "london"))
+    )
+    val viewModel = WorldClockViewModel(
+      cityRepository = cityRepository,
+      preferencesRepository = prefsRepository,
+      initialInstant = Instant.parse("2026-11-26T20:45:00Z"),
+    )
+
+    composeTestRule.setContent {
+      WorldClockApp(viewModel = viewModel)
+    }
+    composeTestRule.waitForIdle()
+
+    assertEquals(listOf("new_york", "london"), viewModel.uiState.value.savedCities.map { it.id })
+
+    composeTestRule.onNodeWithTag("edit_mode_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("move_down_new_york").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("move_down_new_york").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    assertEquals(listOf("london", "new_york"), viewModel.uiState.value.savedCities.map { it.id })
+  }
+
+  @Test
+  fun addCustomCity_displaysLocalTimeCountryDateZoneAndDayNightStatus() {
+    val cityRepository = CityRepository()
+    val prefsRepository = InMemoryPreferencesRepository()
+    val fixedInstant = Instant.parse("2026-11-26T12:00:00Z")
+    val viewModel = WorldClockViewModel(
+      cityRepository = cityRepository,
+      preferencesRepository = prefsRepository,
+      initialInstant = fixedInstant,
+    )
+
+    composeTestRule.setContent {
+      WorldClockApp(viewModel = viewModel)
+    }
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("add_first_city_button").performScrollTo().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("open_custom_city_button").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("open_custom_city_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("custom_city_dialog").fetchSemanticsNodes().isNotEmpty()
+    }
+
+    composeTestRule.onNodeWithTag("custom_city_name_input").performTextInput("Pune")
+    composeTestRule.onNodeWithTag("custom_city_country_input").performTextInput("India")
+    composeTestRule.onNodeWithTag("custom_city_zone_search_input").performTextInput("Kolkata")
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("zone_option_Asia/Kolkata").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("zone_option_Asia/Kolkata").performClick()
+    composeTestRule.onNodeWithTag("custom_city_save_button").performClick()
+
+    composeTestRule.waitUntil(5_000L) {
+      viewModel.uiState.value.savedCities.any { it.name == "Pune" }
+    }
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithText("Pune").assertIsDisplayed()
+    composeTestRule.onNodeWithText("India").assertIsDisplayed()
+  }
+
+  @Test
+  fun advancedCitySearch_showsPopularRecentTimeZoneResultsAndLiveTime() {
+    val cityRepository = CityRepository()
+    val prefsRepository = InMemoryPreferencesRepository()
+    val fixedInstant = Instant.parse("2026-01-15T12:00:00Z")
+    val viewModel = WorldClockViewModel(
+      cityRepository = cityRepository,
+      preferencesRepository = prefsRepository,
+      initialInstant = fixedInstant,
+    )
+
+    composeTestRule.setContent {
+      WorldClockApp(viewModel = viewModel)
+    }
+    composeTestRule.waitForIdle()
+
+    // Open Add City: Popular Cities header is displayed with live time beside results
+    composeTestRule.onNodeWithTag("add_first_city_button").performScrollTo().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("popular_cities_section_header").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("popular_cities_section_header").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("popular_result_new_york_time", useUnmergedTree = true).assertIsDisplayed()
+
+    // Search by UTC offset (+5:30) and select New Delhi
+    composeTestRule.onNodeWithTag("city_search_input").performTextInput("+5:30")
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("search_result_new_delhi").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("search_result_new_delhi_time", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("search_result_new_delhi").performClick()
+
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("clock_card_new_delhi").fetchSemanticsNodes().isNotEmpty()
+    }
+
+    // Re-open Add City: Recently Searched section appears with New Delhi and Clear button works
+    composeTestRule.onNodeWithTag("add_city_fab").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("recently_searched_section_header").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("recent_result_new_delhi").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recent_result_new_delhi_time", useUnmergedTree = true).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("clear_recent_cities_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("recently_searched_section_header").fetchSemanticsNodes().isEmpty()
+    }
+  }
+
+  @Test
+  fun switchBetweenDigitalAndAnalogClockStyles_updatesHomeAndSettings() {
+    val cityRepository = CityRepository()
+    val prefsRepository = InMemoryPreferencesRepository(
+      UserPreferences(
+        savedCityIds = listOf("tokyo"),
+        timeFormat = TimeFormatPreference.HOUR_12,
+        clockStyle = ClockStylePreference.DIGITAL,
+      )
+    )
+    val fixedInstant = Instant.parse("2026-11-26T20:45:00Z")
+    val viewModel = WorldClockViewModel(
+      cityRepository = cityRepository,
+      preferencesRepository = prefsRepository,
+      initialInstant = fixedInstant,
+    )
+
+    composeTestRule.setContent {
+      WorldClockApp(viewModel = viewModel)
+    }
+    composeTestRule.waitForIdle()
+
+    // Starts in Digital mode
+    assertEquals(ClockStylePreference.DIGITAL, viewModel.uiState.value.clockStyle)
+    composeTestRule.onNodeWithTag("local_time_value").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("clock_time_tokyo").performScrollTo().assertIsDisplayed()
+
+    // One-tap toggle on Home TopAppBar switches to Analog mode
+    composeTestRule.onNodeWithTag("toggle_clock_style_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      viewModel.uiState.value.clockStyle == ClockStylePreference.ANALOG &&
+        composeTestRule.onAllNodesWithTag("local_time_analog").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("local_time_analog").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("clock_analog_tokyo").performScrollTo().assertIsDisplayed()
+
+    // Open Settings and verify Clock Style + 12h/24h Time Format controls work together
+    composeTestRule.onNodeWithTag("settings_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("settings_list").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("clock_style_option_digital"))
+    composeTestRule.onNodeWithTag("clock_style_option_analog").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("clock_style_option_digital").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("time_format_option_24h"))
+    composeTestRule.onNodeWithTag("time_format_option_24h").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    assertEquals(ClockStylePreference.DIGITAL, viewModel.uiState.value.clockStyle)
+    assertEquals(TimeFormatPreference.HOUR_24, viewModel.uiState.value.timeFormat)
+  }
+
+  @Test
+  fun favoritesAndShowSeconds_toggleFilterPinAndPersist() {
+    val cityRepository = CityRepository()
+    val prefsRepository = InMemoryPreferencesRepository(
+      UserPreferences(
+        savedCityIds = listOf("new_york", "london", "tokyo"),
+        timeFormat = TimeFormatPreference.HOUR_24,
+        clockStyle = ClockStylePreference.DIGITAL,
+      )
+    )
+    val fixedInstant = Instant.parse("2026-11-26T20:45:30Z")
+    val viewModel = WorldClockViewModel(
+      cityRepository = cityRepository,
+      preferencesRepository = prefsRepository,
+      initialInstant = fixedInstant,
+    )
+
+    composeTestRule.setContent {
+      WorldClockApp(viewModel = viewModel)
+    }
+    composeTestRule.waitForIdle()
+
+    // Initial order preserved
+    assertEquals(listOf("new_york", "london", "tokyo"), viewModel.uiState.value.displayedCities.map { it.id })
+
+    // Mark Tokyo as favourite -> automatically pinned to top because sortFavoritesFirst defaults to true
+    composeTestRule.onNodeWithTag("clock_list").performScrollToNode(hasTestTag("clock_card_tokyo"))
+    composeTestRule.onNodeWithTag("favorite_city_tokyo").performScrollTo().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      viewModel.uiState.value.favoriteCityIds.contains("tokyo") &&
+        viewModel.uiState.value.displayedCities.firstOrNull()?.id == "tokyo"
+    }
+    assertEquals(listOf("tokyo", "new_york", "london"), viewModel.uiState.value.displayedCities.map { it.id })
+
+    // Filter to Favourites only
+    composeTestRule.onNodeWithTag("clock_list").performScrollToNode(hasTestTag("filter_chip_favorites"))
+    composeTestRule.onNodeWithTag("filter_chip_favorites").performScrollTo().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      viewModel.uiState.value.showFavoritesOnly && viewModel.uiState.value.displayedCities.size == 1
+    }
+    assertEquals(listOf("tokyo"), viewModel.uiState.value.displayedCities.map { it.id })
+
+    // Unfavourite Tokyo while filtered -> shows empty favourites card, Show All restores all 3
+    composeTestRule.onNodeWithTag("favorite_city_tokyo").performScrollTo().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("favorites_empty_state").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("show_all_cities_button").performScrollTo().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      !viewModel.uiState.value.showFavoritesOnly && viewModel.uiState.value.displayedCities.size == 3
+    }
+
+    // Open Settings and toggle Show seconds + Pin favourites to top
+    composeTestRule.onNodeWithTag("settings_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("settings_list").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("show_seconds_switch"))
+    composeTestRule.onNodeWithTag("show_seconds_switch").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("sort_favorites_first_switch"))
+    composeTestRule.onNodeWithTag("sort_favorites_first_switch").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    assertEquals(true, viewModel.uiState.value.showSeconds)
+    assertEquals(false, viewModel.uiState.value.sortFavoritesFirst)
+  }
+
+  @Test
+  fun smartTimeInfo_referenceCityAndPerCityBusinessHoursWorkEndToEnd() {
+    val cityRepository = CityRepository()
+    val prefsRepository = InMemoryPreferencesRepository(
+      UserPreferences(
+        savedCityIds = listOf("new_delhi", "tokyo"),
+        timeFormat = TimeFormatPreference.HOUR_24,
+      )
+    )
+    // Thursday Nov 26, 2026 04:00 UTC -> New Delhi 09:30, Tokyo 13:00 (both Working hours, Tokyo 3h 30m ahead)
+    val fixedInstant = Instant.parse("2026-11-26T04:00:00Z")
+    val viewModel = WorldClockViewModel(
+      cityRepository = cityRepository,
+      preferencesRepository = prefsRepository,
+      initialInstant = fixedInstant,
+    )
+
+    composeTestRule.setContent {
+      WorldClockApp(viewModel = viewModel)
+    }
+    composeTestRule.waitForIdle()
+
+    // Select New Delhi as Reference City in Settings
+    composeTestRule.onNodeWithTag("settings_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("settings_list").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("reference_city_setting_row"))
+    composeTestRule.onNodeWithTag("reference_city_setting_row").performScrollTo().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("ref_city_option_new_delhi").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("ref_city_option_new_delhi").performClick()
+    composeTestRule.waitForIdle()
+    assertEquals("new_delhi", viewModel.uiState.value.referenceCity?.id)
+
+    // Return Home and verify reference badge + 3h 30m ahead diff for Tokyo
+    composeTestRule.onNodeWithTag("settings_back_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("reference_city_badge").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("reference_city_badge").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("clock_list").performScrollToNode(hasTestTag("clock_card_tokyo"))
+    composeTestRule.onNodeWithText("3h 30m ahead").assertIsDisplayed()
+
+    // Customize Tokyo's business hours via the card strip
+    composeTestRule.onNodeWithTag("business_hours_tokyo").performScrollTo().performClick()
+    composeTestRule.waitUntil(5_000L) {
+      composeTestRule.onAllNodesWithTag("business_hours_dialog").fetchSemanticsNodes().isNotEmpty()
+    }
+    composeTestRule.onNodeWithTag("bh_preset_sun_thu").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("bh_save_button").performClick()
+    composeTestRule.waitUntil(5_000L) {
+      viewModel.uiState.value.cityBusinessHoursOverrides.containsKey("tokyo")
+    }
+    assertEquals(
+      com.example.util.BusinessHoursSchedule.SUN_TO_THU,
+      viewModel.uiState.value.cityBusinessHoursOverrides["tokyo"]?.workingDays,
+    )
+  }
+}
