@@ -80,7 +80,6 @@ import `in`.wizhy.worldclock.ui.components.DstGapWarningCard
 import `in`.wizhy.worldclock.ui.components.DstOverlapChoiceCard
 import `in`.wizhy.worldclock.ui.components.ManualTimeInputDialog
 import `in`.wizhy.worldclock.ui.theme.ClockDigitPreviewStyle
-import `in`.wizhy.worldclock.ui.theme.ClockZoneMonoStyle
 import `in`.wizhy.worldclock.ui.theme.SectionEyebrowStyle
 import `in`.wizhy.worldclock.util.ConversionResult
 import `in`.wizhy.worldclock.util.TimeConverterUtils

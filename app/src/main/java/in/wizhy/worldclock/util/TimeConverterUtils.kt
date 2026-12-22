@@ -8,7 +8,6 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
@@ -287,14 +286,14 @@ object TimeConverterUtils {
   fun formatDateDisplay(
     date: LocalDate,
     locale: Locale = Locale.getDefault(),
-  ): String = date.format(DateTimeFormatter.ofPattern("EEE, d MMMM yyyy", locale))
+  ): String = date.format(TimeZoneUtils.cachedFormatter("EEE, d MMMM yyyy", locale))
 
   fun formatShareableConversion(
     result: ConversionResult.Converted,
     locale: Locale = Locale.getDefault(),
   ): String {
     val sourceDateFull = result.sourceZonedDateTime.format(
-      DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", locale),
+      TimeZoneUtils.cachedFormatter("EEEE, MMMM d, yyyy", locale),
     )
     return buildString {
       appendLine("World Clock Time Conversion")

@@ -11,6 +11,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.abs
 
 enum class RelativeDay {
@@ -64,6 +65,32 @@ object TimeZoneUtils {
 
   private const val TYP_MINUS = "\u2212"
 
+  private val formatterCache = ConcurrentHashMap<Pair<String, Locale>, DateTimeFormatter>()
+
+  internal fun cachedFormatter(pattern: String, locale: Locale): DateTimeFormatter =
+    formatterCache.getOrPut(pattern to locale) { DateTimeFormatter.ofPattern(pattern, locale) }
+
+  private val canonicalZoneIds: List<String> by lazy {
+    val allowedPrefixes = setOf(
+      "Africa/",
+      "America/",
+      "Antarctica/",
+      "Asia/",
+      "Atlantic/",
+      "Australia/",
+      "Europe/",
+      "Indian/",
+      "Pacific/",
+    )
+    ZoneId.getAvailableZoneIds()
+      .asSequence()
+      .filter { id ->
+        id == "UTC" || allowedPrefixes.any { prefix -> id.startsWith(prefix) }
+      }
+      .sorted()
+      .toList()
+  }
+
   fun resolveIs24Hour(
     preference: TimeFormatPreference,
     deviceIs24Hour: Boolean,
@@ -86,8 +113,8 @@ object TimeZoneUtils {
     val localZdt = instant.atZone(localZoneId)
 
     val (digits, amPm, fullTime) = formatClockTime(cityZdt, use24Hour, locale, showSeconds)
-    val dayOfWeek = cityZdt.format(DateTimeFormatter.ofPattern("EEEE", locale))
-    val formattedDate = cityZdt.format(DateTimeFormatter.ofPattern("MMM d, yyyy", locale))
+    val dayOfWeek = cityZdt.format(cachedFormatter("EEEE", locale))
+    val formattedDate = cityZdt.format(cachedFormatter("MMM d, yyyy", locale))
 
     val utcOffset = cityZdt.offset
     val utcOffsetFormatted = formatUtcOffset(utcOffset)
@@ -147,7 +174,7 @@ object TimeZoneUtils {
   ): LocalClockSnapshot {
     val zdt = instant.atZone(localZoneId)
     val (digits, amPm, fullTime) = formatClockTime(zdt, use24Hour, locale, showSeconds)
-    val dayAndDate = zdt.format(DateTimeFormatter.ofPattern("EEEE, MMM d, yyyy", locale))
+    val dayAndDate = zdt.format(cachedFormatter("EEEE, MMM d, yyyy", locale))
     val utcOffsetFormatted = formatUtcOffset(zdt.offset)
     val abbreviation = resolveZoneAbbreviation(zdt, localZoneId, locale)
     val zoneDisplayName = formatReadableZoneName(localZoneId, zdt, locale)
@@ -232,10 +259,10 @@ object TimeZoneUtils {
     locale: Locale = Locale.getDefault(),
   ): String {
     return if (use24Hour) {
-      localTime.format(DateTimeFormatter.ofPattern("HH:mm", locale))
+      localTime.format(cachedFormatter("HH:mm", locale))
     } else {
-      val digits = localTime.format(DateTimeFormatter.ofPattern("hh:mm", locale))
-      val amPm = localTime.format(DateTimeFormatter.ofPattern("a", locale)).uppercase(locale)
+      val digits = localTime.format(cachedFormatter("hh:mm", locale))
+      val amPm = localTime.format(cachedFormatter("a", locale)).uppercase(locale)
       "$digits $amPm"
     }
   }
@@ -248,12 +275,12 @@ object TimeZoneUtils {
   ): Triple<String, String?, String> {
     return if (use24Hour) {
       val pattern = if (showSeconds) "HH:mm:ss" else "HH:mm"
-      val digits = zdt.format(DateTimeFormatter.ofPattern(pattern, locale))
+      val digits = zdt.format(cachedFormatter(pattern, locale))
       Triple(digits, null, digits)
     } else {
       val pattern = if (showSeconds) "hh:mm:ss" else "hh:mm"
-      val digits = zdt.format(DateTimeFormatter.ofPattern(pattern, locale))
-      val amPm = zdt.format(DateTimeFormatter.ofPattern("a", locale)).uppercase(locale)
+      val digits = zdt.format(cachedFormatter(pattern, locale))
+      val amPm = zdt.format(cachedFormatter("a", locale)).uppercase(locale)
       Triple(digits, amPm, "$digits $amPm")
     }
   }
@@ -282,7 +309,7 @@ object TimeZoneUtils {
     ) as? CityTimeResult.Valid ?: return null
 
     val fullDate = result.zonedDateTime.format(
-      DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", locale),
+      cachedFormatter("EEEE, MMMM d, yyyy", locale),
     )
     val zoneLabel = formatZoneForText(result)
     val locationLine = if (country.isNotBlank()) "$cityName, $country" else cityName
@@ -315,7 +342,7 @@ object TimeZoneUtils {
     ) as? CityTimeResult.Valid ?: return null
 
     val fullDate = result.zonedDateTime.format(
-      DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", locale),
+      cachedFormatter("EEEE, MMMM d, yyyy", locale),
     )
     val zoneLabel = formatZoneForText(result)
     val location = if (country.isNotBlank()) "$cityName, $country" else cityName
@@ -340,7 +367,7 @@ object TimeZoneUtils {
       return "UTC"
     }
     return try {
-      val formatted = zdt.format(DateTimeFormatter.ofPattern("zzz", locale))
+      val formatted = zdt.format(cachedFormatter("zzz", locale))
       if (formatted.isNotBlank()) formatted else zoneId.getDisplayName(TextStyle.SHORT, locale)
     } catch (_: Exception) {
       ""
@@ -357,26 +384,7 @@ object TimeZoneUtils {
       upper.startsWith("UTC\u2212")
   }
 
-  fun getAvailableCanonicalZoneIds(): List<String> {
-    val allowedPrefixes = setOf(
-      "Africa/",
-      "America/",
-      "Antarctica/",
-      "Asia/",
-      "Atlantic/",
-      "Australia/",
-      "Europe/",
-      "Indian/",
-      "Pacific/",
-    )
-    return ZoneId.getAvailableZoneIds()
-      .asSequence()
-      .filter { id ->
-        id == "UTC" || allowedPrefixes.any { prefix -> id.startsWith(prefix) }
-      }
-      .sorted()
-      .toList()
-  }
+  fun getAvailableCanonicalZoneIds(): List<String> = canonicalZoneIds
 
   private fun formatReadableZoneName(
     zoneId: ZoneId,
@@ -388,7 +396,7 @@ object TimeZoneUtils {
       return id.substringAfterLast("/").replace('_', ' ')
     }
     return try {
-      zdt.format(DateTimeFormatter.ofPattern("zzzz", locale))
+      zdt.format(cachedFormatter("zzzz", locale))
     } catch (_: Exception) {
       id
     }

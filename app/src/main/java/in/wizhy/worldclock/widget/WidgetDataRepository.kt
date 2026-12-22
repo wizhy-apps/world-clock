@@ -12,14 +12,12 @@ import `in`.wizhy.worldclock.data.CityRepository
 import `in`.wizhy.worldclock.data.ClockStylePreference
 import `in`.wizhy.worldclock.data.DataStorePreferencesRepository
 import `in`.wizhy.worldclock.data.ThemePreference
-import `in`.wizhy.worldclock.data.TimeFormatPreference
 import `in`.wizhy.worldclock.data.UserPreferences
 import `in`.wizhy.worldclock.util.CityTimeResult
 import `in`.wizhy.worldclock.util.TimeZoneUtils
 import java.io.IOException
 import java.time.Instant
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
@@ -252,7 +250,7 @@ class WidgetDataRepository(
         WidgetThemeMode.DARK -> true
       }
 
-      val shortDateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d", locale)
+      val shortDateFormatter = TimeZoneUtils.cachedFormatter("EEE, MMM d", locale)
       val displays = resolvedCities.mapNotNull { city ->
         val time = TimeZoneUtils.computeCityTime(
           timeZoneId = city.timeZoneId,

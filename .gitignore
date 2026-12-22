@@ -18,3 +18,6 @@ local.properties
 debug.keystore
 
 Archive/
+backup_*/
+*.bak
+*.zip

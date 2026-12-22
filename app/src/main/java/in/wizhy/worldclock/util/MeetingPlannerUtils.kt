@@ -6,7 +6,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.abs
@@ -211,8 +210,8 @@ object MeetingPlannerUtils {
     use24Hour: Boolean,
     locale: Locale,
   ): MeetingSlot {
-    val shortDateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d", locale)
-    val dayOfWeekFormatter = DateTimeFormatter.ofPattern("EEEE", locale)
+    val shortDateFormatter = TimeZoneUtils.cachedFormatter("EEE, MMM d", locale)
+    val dayOfWeekFormatter = TimeZoneUtils.cachedFormatter("EEEE", locale)
 
     val details = participants.map { (city, zoneId) ->
       val schedule = perCityWorkingHours[city.id] ?: defaultWorkingHours
@@ -391,14 +390,14 @@ object MeetingPlannerUtils {
   fun formatDateDisplay(
     date: LocalDate,
     locale: Locale = Locale.getDefault(),
-  ): String = date.format(DateTimeFormatter.ofPattern("EEE, MMM d, yyyy", locale))
+  ): String = date.format(TimeZoneUtils.cachedFormatter("EEE, MMM d, yyyy", locale))
 
   fun formatShareableSchedule(
     slot: MeetingSlot,
     anchorDate: LocalDate,
     locale: Locale = Locale.getDefault(),
   ): String {
-    val fullDate = anchorDate.format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", locale))
+    val fullDate = anchorDate.format(TimeZoneUtils.cachedFormatter("EEEE, MMMM d, yyyy", locale))
     val durationText = "${slot.durationMinutes} min"
     return buildString {
       appendLine("World Clock Meeting Plan")

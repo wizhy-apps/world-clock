@@ -13,12 +13,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandLess
@@ -50,7 +48,6 @@ import androidx.compose.ui.unit.dp
 import `in`.wizhy.worldclock.R
 import `in`.wizhy.worldclock.data.City
 import `in`.wizhy.worldclock.ui.theme.LocalClockColors
-import `in`.wizhy.worldclock.util.GeoPoint
 import `in`.wizhy.worldclock.util.SolarState
 import `in`.wizhy.worldclock.util.SolarUtils
 import java.time.Instant
@@ -73,8 +70,9 @@ fun WorldDaylightMapCard(
   val clockColors = LocalClockColors.current
   val haptics = LocalHapticFeedback.current
 
-  val solarState = remember(instant) { SolarUtils.computeSolarState(instant) }
-  val cityPins = remember(savedCities, instant) {
+  val epochMinute = instant.epochSecond / 60L
+  val solarState = remember(epochMinute) { SolarUtils.computeSolarState(instant) }
+  val cityPins = remember(savedCities, epochMinute) {
     savedCities.map { city ->
       city to SolarUtils.resolveCityCoordinates(city, instant)
     }

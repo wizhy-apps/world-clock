@@ -36,10 +36,12 @@ class MultiCityClockWidgetReceiver : GlanceAppWidgetReceiver() {
   }
 }
 
+private val widgetReceiverScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
 private fun cleanupDeletedConfigs(context: Context, appWidgetIds: IntArray) {
   if (appWidgetIds.isEmpty()) return
   val appContext = context.applicationContext
-  CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+  widgetReceiverScope.launch {
     try {
       WidgetDataRepository(appContext).deleteWidgetConfigs(appWidgetIds)
     } catch (_: Exception) {
@@ -62,7 +64,7 @@ class WorldClockTimeChangeReceiver : BroadcastReceiver() {
       -> {
         val pendingResult = goAsync()
         val appContext = context.applicationContext
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+        widgetReceiverScope.launch {
           try {
             WidgetUpdateManager.refreshAllWidgets(appContext)
           } finally {
